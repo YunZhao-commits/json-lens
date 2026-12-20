@@ -1,0 +1,24 @@
+:root { --ink:#1c2230; --muted:#5c6778; --line:#d9dee7; --bg:#f5f6f8; --card:#fff; --accent:#1f4e79; --bad:#9b2c2c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px; }
+.eyebrow { margin: 0; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+h1 { margin: 6px 0 8px; font-size: 34px; line-height: 1.2; }
+.lede, .hint { color: var(--muted); }
+.bar, .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+button, .filebtn { font: inherit; border: 0; border-radius: 999px; padding: 8px 14px; background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost, .tabs button { background: #fff; color: var(--accent); border: 1px solid var(--line); }
+.tabs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.filebtn input { display: none; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 14px; }
+textarea, input, pre { font: 13px/1.5 Consolas, "Sarasa Mono SC", monospace; color: var(--ink); }
+textarea, input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card); }
+pre { margin: 0; min-height: 280px; max-height: 520px; overflow: auto; background: #12202e; color: #e7eef6; border-radius: 12px; padding: 12px; white-space: pre-wrap; }
+.msg { min-height: 1.5em; color: var(--muted); }
+.msg.bad { color: var(--bad); }
+.tablewrap { overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+#query input { margin-bottom: 8px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 28px; } }

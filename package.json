@@ -1,0 +1,10 @@
+{
+  "name": "json-lens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "在本地检查、查询和对比 JSON",
+  "scripts": {
+    "test": "node --test lens.test.js"
+  },
+  "license": "MIT"
+}

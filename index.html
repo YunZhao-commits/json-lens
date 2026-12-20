@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON 透镜 · 检查、查询、对比</title>
+  <meta name="description" content="在浏览器里检查 JSON 的错误位置，按路径查询，并对比两份文档。内容不会上传。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">JSON 透镜</p>
+    <h1>先指出错在哪一行。</h1>
+    <p class="lede">贴进 JSON。可以格式化、按路径取值、和另一份对比，或把对象数组转成表格。内容只留在浏览器里。</p>
+
+    <div class="bar">
+      <button type="button" id="check">检查</button>
+      <button type="button" class="ghost" id="pretty">格式化</button>
+      <button type="button" class="ghost" id="mini">压缩</button>
+      <button type="button" class="ghost" id="sample">填入示例</button>
+      <label class="filebtn">打开文件<input id="file" type="file" accept=".json,application/json,text/plain"></label>
+    </div>
+
+    <div class="grid">
+      <label>原文<textarea id="src" spellcheck="false" rows="18"></textarea></label>
+      <section>
+        <div class="tabs">
+          <button type="button" data-tab="view" class="on">结果</button>
+          <button type="button" data-tab="query">查询</button>
+          <button type="button" data-tab="diff">对比</button>
+          <button type="button" data-tab="table">表格</button>
+        </div>
+        <p id="msg" class="msg"></p>
+        <pre id="view"></pre>
+        <div id="query" hidden>
+          <input id="path" value="$.store.book[0].title" spellcheck="false">
+          <button type="button" id="runq">查询</button>
+          <pre id="qout"></pre>
+        </div>
+        <div id="diff" hidden>
+          <textarea id="other" spellcheck="false" rows="8" placeholder="贴另一份 JSON"></textarea>
+          <button type="button" id="rund">对比</button>
+          <pre id="dout"></pre>
+        </div>
+        <div id="table" hidden>
+          <button type="button" id="csv">下载 CSV</button>
+          <div class="tablewrap"><table id="tbl"></table></div>
+        </div>
+      </section>
+    </div>
+    <p class="hint">路径例子：<code>$.store.book[0].title</code>、<code>$..title</code>、<code>$.store.book[*].title</code>。键名里有点时写成 <code>$['a.b']</code>。</p>
+  </main>
+  <script src="parse.js"></script>
+  <script src="query.js"></script>
+  <script src="diff.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
